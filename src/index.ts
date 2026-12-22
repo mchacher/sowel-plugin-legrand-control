@@ -56,6 +56,7 @@ interface DiscoveredDevice {
 interface DeviceManager {
   upsertFromDiscovery(integrationId: string, source: string, discovered: DiscoveredDevice): void;
   updateDeviceData(integrationId: string, sourceDeviceId: string, payload: Record<string, unknown>): void;
+  updateDeviceStatus(integrationId: string, sourceDeviceId: string, status: "online" | "offline"): void;
   removeStaleDevices(integrationId: string, activeIds: Set<string>): void;
   migrateIntegrationId(oldIntegrationId: string, newIntegrationId: string, models?: string[]): number;
 }
@@ -713,6 +714,12 @@ class LegrandControlPlugin implements IntegrationPlugin {
     for (const mod of modules) {
       const friendlyName = this.moduleNames.get(mod.id);
       if (!friendlyName) continue;
+
+      // No data for an unreachable module: updateDeviceData would flip it back online at every poll.
+      if (mod.reachable === false) {
+        this.deviceManager.updateDeviceStatus(INTEGRATION_ID, friendlyName, "offline");
+        continue;
+      }
 
       const payload = extractStatusPayload(mod);
       this.deviceManager.updateDeviceData(INTEGRATION_ID, friendlyName, payload);

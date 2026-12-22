@@ -2,7 +2,7 @@
   "id": "legrand_control",
   "type": "integration",
   "name": "Legrand Control",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Legrand & Bubendorff/iDiamant Home+Control — lights, shutters, plugs, contactors",
   "icon": "PlugZap",
   "repo": "mchacher/sowel-plugin-legrand-control",
