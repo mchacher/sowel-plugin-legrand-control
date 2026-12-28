@@ -220,12 +220,12 @@ function mapModuleToDiscovered(mod: NetatmoModule, homeId: string): { device: Di
 
   if (SWITCHABLE_TYPES.has(mod.type)) {
     data.push({ key: "on", type: "boolean", category: "on_off_state" });
-    orders.push({ key: "on", type: "boolean", category: "light_toggle" });
+    orders.push({ key: "on", type: "boolean", category: "toggle_power" });
     orderMetas.push({ key: "on", meta: meta("on") });
   } else if (DIMMER_TYPES.has(mod.type)) {
     data.push({ key: "on", type: "boolean", category: "on_off_state" });
     data.push({ key: "brightness", type: "number", category: "light_brightness", unit: "%" });
-    orders.push({ key: "on", type: "boolean", category: "light_toggle" });
+    orders.push({ key: "on", type: "boolean", category: "toggle_power" });
     orders.push({ key: "brightness", type: "number", category: "set_brightness", min: 0, max: 100, unit: "%" });
     orderMetas.push({ key: "on", meta: meta("on") });
     orderMetas.push({ key: "brightness", meta: meta("brightness") });
